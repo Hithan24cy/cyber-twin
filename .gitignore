@@ -1,0 +1,30 @@
+# Python & Virtual Environments
+backend/.venv/
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.pyo
+.pytest_cache/
+
+# Node & Frontend Build
+frontend/node_modules/
+frontend/dist/
+
+# Local Database, Env & Secrets
+.env
+*.db
+*.sqlite
+*.sqlite3
+
+# Generated Reports & Quarantine Vault
+reports/*.pdf
+reports/*.csv
+reports/*.png
+backend/quarantine_vault/
+
+# OS & IDE
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

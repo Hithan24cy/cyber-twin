@@ -1,0 +1,27 @@
+services:
+  backend:
+    image: python:3.12-slim
+    working_dir: /app/backend
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    environment:
+      - APP_ENV=development
+      - SEED_DEMO_DATA=true
+      - CORS_ORIGINS=http://localhost:5173
+    command: >
+      sh -c "pip install -r requirements.txt &&
+             python ../ml/training/train_models.py &&
+             uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    image: node:20-alpine
+    working_dir: /app/frontend
+    volumes:
+      - .:/app
+    ports:
+      - "5173:5173"
+    depends_on:
+      - backend
+    command: sh -c "npm install && npm run dev -- --host 0.0.0.0"

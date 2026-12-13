@@ -1,0 +1,59 @@
+﻿@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background-color: #0F1115;
+    color: #F4F4F6;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    background-color: #0F1115;
+    color: #F4F4F6;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Space Grotesk', Inter, system-ui, sans-serif;
+    letter-spacing: -0.02em;
+  }
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #0F1115;
+}
+::-webkit-scrollbar-thumb {
+  background: #2E3440;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #00F0FF;
+}
+
+/* React Flow overrides for CYBER TWIN dark surface */
+.react-flow__controls {
+  background: #1A1D24 !important;
+  border: 1px solid #2E3440 !important;
+  border-radius: 8px !important;
+  overflow: hidden;
+}
+.react-flow__controls-button {
+  background: #1A1D24 !important;
+  border-bottom: 1px solid #2E3440 !important;
+  color: #F4F4F6 !important;
+  fill: #F4F4F6 !important;
+}
+.react-flow__controls-button:hover {
+  background: #262B36 !important;
+  fill: #00F0FF !important;
+}
+.react-flow__attribution {
+  display: none !important;
+}

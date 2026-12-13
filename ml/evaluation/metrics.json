@@ -1,0 +1,131 @@
+{
+  "trained_at": "2026-12-13T08:05:35.423272+00:00",
+  "dataset_path": "ml\\datasets\\cyber_twin_telemetry.csv",
+  "total_samples": 3200,
+  "train_samples": 2560,
+  "test_samples": 640,
+  "feature_columns": [
+    "packet_rate",
+    "failed_login_count",
+    "connection_frequency",
+    "unusual_port_count",
+    "data_transfer_mb",
+    "session_frequency",
+    "behavior_deviation"
+  ],
+  "classes": [
+    "normal",
+    "brute_force",
+    "port_scan",
+    "ddos_traffic",
+    "data_exfiltration"
+  ],
+  "class_distribution": {
+    "normal": 1400,
+    "ddos_traffic": 450,
+    "port_scan": 450,
+    "brute_force": 450,
+    "data_exfiltration": 450
+  },
+  "isolation_forest": {
+    "algorithm": "IsolationForest(n_estimators=200, contamination=0.03)",
+    "training_scope": "Normal baseline traffic",
+    "binary_detection_metrics": {
+      "accuracy": 0.9938,
+      "precision": 0.989,
+      "recall": 1.0,
+      "f1_score": 0.9945
+    }
+  },
+  "random_forest": {
+    "algorithm": "RandomForestClassifier(n_estimators=220, max_depth=14)",
+    "accuracy": 1.0,
+    "macro_f1": 1.0,
+    "feature_importances": {
+      "packet_rate": 0.1955,
+      "failed_login_count": 0.1053,
+      "connection_frequency": 0.1801,
+      "unusual_port_count": 0.0974,
+      "data_transfer_mb": 0.1357,
+      "session_frequency": 0.1411,
+      "behavior_deviation": 0.145
+    },
+    "confusion_matrix_labels": [
+      "normal",
+      "brute_force",
+      "port_scan",
+      "ddos_traffic",
+      "data_exfiltration"
+    ],
+    "confusion_matrix": [
+      [
+        280,
+        0,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        90,
+        0,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        90,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        90,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        0,
+        90
+      ]
+    ],
+    "per_class": {
+      "normal": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 280
+      },
+      "brute_force": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 90
+      },
+      "port_scan": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 90
+      },
+      "ddos_traffic": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 90
+      },
+      "data_exfiltration": {
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1_score": 1.0,
+        "support": 90
+      }
+    }
+  },
+  "limitations": "Models are trained on reproducible synthetic virtual-lab telemetry. Anomaly detection measures statistical deviation from baseline traffic and does not constitute proof of an active attack."
+}
